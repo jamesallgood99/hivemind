@@ -1,0 +1,2031 @@
+{
+  "meta": {
+    "name": "Hivemind",
+    "tagline": "The operating system for product marketing",
+    "company": "Acme Corp",
+    "as_of": "2026-12-12",
+    "demo": true,
+    "note": "All companies, people, publications and figures are fictional demo data."
+  },
+  "sources": [
+    {
+      "id": "gong",
+      "name": "Gong",
+      "kind": "internal",
+      "what": "Sales call transcripts and trackers",
+      "method": "Gong API",
+      "refresh": "Daily",
+      "scope": "Discovery, demo and negotiation calls",
+      "items": 1284
+    },
+    {
+      "id": "granola",
+      "name": "Granola",
+      "kind": "internal",
+      "what": "Win/loss interviews, CAB sessions, strategy meetings",
+      "method": "Granola MCP",
+      "refresh": "Daily",
+      "scope": "Folders: Win-Loss, CAB, PMM",
+      "items": 212
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "kind": "internal",
+      "what": "Field intel and deal-room threads",
+      "method": "Slack API",
+      "refresh": "Hourly",
+      "scope": "#competitive, #wins, #losses, #deal-desk",
+      "items": 3410
+    },
+    {
+      "id": "decks",
+      "name": "Decks",
+      "kind": "internal",
+      "what": "Positioning, launch and battlecard slides",
+      "method": "Google Drive",
+      "refresh": "On change",
+      "scope": "PMM / Approved decks",
+      "items": 46
+    },
+    {
+      "id": "docs",
+      "name": "Docs",
+      "kind": "internal",
+      "what": "PRDs, persona docs, message maps",
+      "method": "Google Drive, Notion",
+      "refresh": "On change",
+      "scope": "PMM / Source of truth",
+      "items": 118
+    },
+    {
+      "id": "crm",
+      "name": "HubSpot",
+      "kind": "internal",
+      "what": "Closed-won and closed-lost deals, reasons, competitors",
+      "method": "HubSpot API",
+      "refresh": "Daily",
+      "scope": "Deals closed in the last 24 months",
+      "items": 942
+    },
+    {
+      "id": "survey",
+      "name": "Surveys and CAB",
+      "kind": "internal",
+      "what": "Pricing and priority surveys",
+      "method": "CSV upload",
+      "refresh": "On upload",
+      "scope": "Q4 pricing survey, CAB polls",
+      "items": 3
+    },
+    {
+      "id": "tools",
+      "name": "Tool write-backs",
+      "kind": "internal",
+      "what": "Findings written back by connected tools",
+      "method": "Context API",
+      "refresh": "On event",
+      "scope": "7 registered tools",
+      "items": 64
+    },
+    {
+      "id": "web",
+      "name": "Competitor websites",
+      "kind": "external",
+      "what": "Pricing, packaging and positioning pages with diffs",
+      "method": "Scheduled crawl",
+      "refresh": "Weekly, pricing daily",
+      "scope": "4 competitors, 61 pages",
+      "items": 61
+    },
+    {
+      "id": "content",
+      "name": "Competitor content",
+      "kind": "external",
+      "what": "Launches, release notes, case studies",
+      "method": "RSS, sitemap watch",
+      "refresh": "Daily",
+      "scope": "Blogs and changelogs",
+      "items": 388
+    },
+    {
+      "id": "press",
+      "name": "Trade publications",
+      "kind": "external",
+      "what": "Industry and regulatory news",
+      "method": "RSS, newsletter inbox",
+      "refresh": "Daily",
+      "scope": "CFO Signal, Finance Ops Weekly, AP Today",
+      "items": 905
+    },
+    {
+      "id": "analyst",
+      "name": "Analyst research",
+      "kind": "external",
+      "what": "Category reports and vendor placements",
+      "method": "Manual upload (licensed)",
+      "refresh": "On upload",
+      "scope": "Meridian Research, Corvid Advisory",
+      "items": 7
+    },
+    {
+      "id": "reviews",
+      "name": "Review sites",
+      "kind": "external",
+      "what": "Praise and complaint themes",
+      "method": "Review API",
+      "refresh": "Weekly",
+      "scope": "Two review marketplaces",
+      "items": 1630
+    },
+    {
+      "id": "search",
+      "name": "Search and AI answers",
+      "kind": "external",
+      "what": "SERP and AI citation share",
+      "method": "SEO data layer",
+      "refresh": "Weekly",
+      "scope": "140 tracked queries",
+      "items": 140
+    },
+    {
+      "id": "signals",
+      "name": "Funding and hiring",
+      "kind": "external",
+      "what": "Rounds, job posts, exec moves",
+      "method": "News and job board feeds",
+      "refresh": "Weekly",
+      "scope": "Tracked companies",
+      "items": 274
+    },
+    {
+      "id": "partners",
+      "name": "Partners and frenemies",
+      "kind": "external",
+      "what": "Integrations, marketplaces, co-launches",
+      "method": "Partner portals, news",
+      "refresh": "Weekly",
+      "scope": "NorthPeak, Harbor Bank, Brightwire",
+      "items": 39
+    }
+  ],
+  "companies": [
+    {
+      "id": "acme",
+      "name": "Acme Corp",
+      "domain": "acme.example",
+      "relationship": {
+        "all": "us"
+      },
+      "tier": "us",
+      "summary": "Acme Ledger: AP automation for mid-market finance teams. Platform fee plus invoice volume.",
+      "owner": "PMM lead"
+    },
+    {
+      "id": "paystream",
+      "name": "Paystream",
+      "domain": "paystream.example",
+      "relationship": {
+        "all": "competitor"
+      },
+      "tier": 1,
+      "summary": "Closest rival in mid-market. Strong brand with controllers, priced per invoice.",
+      "owner": "PMM lead"
+    },
+    {
+      "id": "ledgerly",
+      "name": "Ledgerly",
+      "domain": "ledgerly.example",
+      "relationship": {
+        "all": "competitor"
+      },
+      "tier": 1,
+      "summary": "Low-cost challenger with a free tier. Wins on price in sub-200 employee deals.",
+      "owner": "PMM lead"
+    },
+    {
+      "id": "tallyline",
+      "name": "Tallyline",
+      "domain": "tallyline.example",
+      "relationship": {
+        "all": "competitor"
+      },
+      "tier": 2,
+      "summary": "Enterprise incumbent. Long implementations, deep controls, annual contracts.",
+      "owner": "Enterprise PMM"
+    },
+    {
+      "id": "northpeak",
+      "name": "NorthPeak ERP",
+      "domain": "northpeak.example",
+      "relationship": {
+        "mid-market": "partner",
+        "enterprise": "competitor"
+      },
+      "tier": "frenemy",
+      "summary": "Top ERP integration for Acme, and since November a competitor with its own AP module.",
+      "owner": "Partner marketing"
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor Bank",
+      "domain": "harborbank.example",
+      "relationship": {
+        "all": "partner"
+      },
+      "tier": "partner",
+      "summary": "Embedded payments partner. Co-markets virtual card rebates.",
+      "owner": "Partner marketing"
+    },
+    {
+      "id": "brightwire",
+      "name": "Brightwire",
+      "domain": "brightwire.example",
+      "relationship": {
+        "all": "partner"
+      },
+      "tier": "partner",
+      "summary": "Spend management platform. Integration partner, overlapping on card programs.",
+      "owner": "Partner marketing"
+    }
+  ],
+  "personas": [
+    {
+      "id": "cfo",
+      "name": "CFO",
+      "segment": "mid-market",
+      "pains": [
+        "Close takes too long",
+        "No cash visibility",
+        "Audit risk"
+      ],
+      "criteria": [
+        "Time to value",
+        "Total cost",
+        "Controls"
+      ]
+    },
+    {
+      "id": "controller",
+      "name": "Controller",
+      "segment": "mid-market",
+      "pains": [
+        "Manual matching",
+        "Approval bottlenecks",
+        "Month-end crunch"
+      ],
+      "criteria": [
+        "Matching accuracy",
+        "ERP sync",
+        "Ease of use"
+      ]
+    },
+    {
+      "id": "ap-manager",
+      "name": "AP Manager",
+      "segment": "mid-market",
+      "pains": [
+        "Paper invoices",
+        "Vendor calls",
+        "Duplicate payments"
+      ],
+      "criteria": [
+        "OCR accuracy",
+        "Vendor portal",
+        "Training time"
+      ]
+    },
+    {
+      "id": "cio",
+      "name": "CIO",
+      "segment": "enterprise",
+      "pains": [
+        "Too many finance tools",
+        "Security reviews",
+        "Integration debt"
+      ],
+      "criteria": [
+        "SSO and SOC 2",
+        "API depth",
+        "Vendor consolidation"
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "company": "acme",
+      "plan": "Core",
+      "price": "$1,500 / month",
+      "model": "Platform fee, up to 1,000 invoices"
+    },
+    {
+      "company": "acme",
+      "plan": "Pro",
+      "price": "$3,500 / month",
+      "model": "Platform fee, up to 4,000 invoices"
+    },
+    {
+      "company": "paystream",
+      "plan": "Standard",
+      "price": "$2.40 / invoice",
+      "model": "Per invoice, 500 minimum"
+    },
+    {
+      "company": "ledgerly",
+      "plan": "Free",
+      "price": "$0",
+      "model": "Up to 50 invoices / month"
+    },
+    {
+      "company": "ledgerly",
+      "plan": "Plus",
+      "price": "$0.99 / invoice",
+      "model": "Per invoice, no minimum"
+    },
+    {
+      "company": "tallyline",
+      "plan": "Enterprise",
+      "price": "From $60,000 / year",
+      "model": "Annual contract, custom"
+    },
+    {
+      "company": "northpeak",
+      "plan": "AP module",
+      "price": "$18 / user / month",
+      "model": "Add-on to NorthPeak ERP seats"
+    }
+  ],
+  "features": [
+    {
+      "id": "ocr",
+      "name": "Invoice capture (OCR)",
+      "acme": "Win",
+      "paystream": "Parity",
+      "ledgerly": "Loss",
+      "tallyline": "Parity",
+      "northpeak": "Loss"
+    },
+    {
+      "id": "matching",
+      "name": "3-way matching",
+      "acme": "Win",
+      "paystream": "Parity",
+      "ledgerly": "Loss",
+      "tallyline": "Parity",
+      "northpeak": "Parity"
+    },
+    {
+      "id": "approvals",
+      "name": "Approval workflows",
+      "acme": "Parity",
+      "paystream": "Parity",
+      "ledgerly": "Parity",
+      "tallyline": "Win",
+      "northpeak": "Loss"
+    },
+    {
+      "id": "erp-sync",
+      "name": "ERP sync",
+      "acme": "Parity",
+      "paystream": "Parity",
+      "ledgerly": "Loss",
+      "tallyline": "Win",
+      "northpeak": "Win"
+    },
+    {
+      "id": "payments",
+      "name": "Global payments",
+      "acme": "Win",
+      "paystream": "Parity",
+      "ledgerly": "Loss",
+      "tallyline": "Parity",
+      "northpeak": "Loss"
+    },
+    {
+      "id": "vendor-portal",
+      "name": "Vendor portal",
+      "acme": "Parity",
+      "paystream": "Win",
+      "ledgerly": "Parity",
+      "tallyline": "Parity",
+      "northpeak": "Loss"
+    },
+    {
+      "id": "time-to-live",
+      "name": "Time to go live",
+      "acme": "Win",
+      "paystream": "Parity",
+      "ledgerly": "Win",
+      "tallyline": "Loss",
+      "northpeak": "Parity"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "pillar": "Close faster",
+      "value": "Cut month-end close by 4 days",
+      "proof": "Median across 38 customers, 2026 benchmark",
+      "owner": "PMM lead",
+      "version": "v3"
+    },
+    {
+      "id": "m2",
+      "pillar": "Live in weeks",
+      "value": "Go live in 21 days, not 6 months",
+      "proof": "Implementation data, last 50 deployments",
+      "owner": "PMM lead",
+      "version": "v2"
+    },
+    {
+      "id": "m3",
+      "pillar": "Predictable cost",
+      "value": "One platform fee, no per-invoice surprises",
+      "proof": "Pricing page and CFO survey",
+      "owner": "Pricing PMM",
+      "version": "v1"
+    },
+    {
+      "id": "m4",
+      "pillar": "Controls built in",
+      "value": "Audit trail on every approval and payment",
+      "proof": "SOC 2 Type II, 2 audit customer stories",
+      "owner": "PMM lead",
+      "version": "v2"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c001",
+      "type": "pricing",
+      "text": "Paystream raised its Standard plan from $2.10 to $2.40 per invoice.",
+      "entities": [
+        "paystream"
+      ],
+      "source": "web",
+      "evidence": {
+        "title": "paystream.example/pricing snapshot diff",
+        "speaker": null,
+        "excerpt": "Standard: $2.40 per invoice (was $2.10)",
+        "observed": "2026-12-09"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-12-09",
+      "expires": "2027-01-08",
+      "corroborations": 1,
+      "impact": "high",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c002",
+      "type": "pricing",
+      "text": "Paystream added a 500-invoice monthly minimum to Standard.",
+      "entities": [
+        "paystream"
+      ],
+      "source": "web",
+      "evidence": {
+        "title": "paystream.example/pricing snapshot diff",
+        "speaker": null,
+        "excerpt": "500 invoice monthly minimum applies",
+        "observed": "2026-12-09"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-12-09",
+      "expires": "2027-01-08",
+      "corroborations": 1,
+      "impact": "high",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c003",
+      "type": "pricing",
+      "text": "Ledgerly's Plus plan stays at $0.99 per invoice with no minimum.",
+      "entities": [
+        "ledgerly"
+      ],
+      "source": "web",
+      "evidence": {
+        "title": "ledgerly.example/pricing",
+        "speaker": null,
+        "excerpt": "$0.99 per invoice. No minimums, cancel anytime.",
+        "observed": "2026-12-06"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-12-06",
+      "expires": "2027-01-05",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c004",
+      "type": "pricing",
+      "text": "NorthPeak prices its new AP module at $18 per user per month on top of ERP seats.",
+      "entities": [
+        "northpeak"
+      ],
+      "source": "web",
+      "evidence": {
+        "title": "northpeak.example/ap-module",
+        "speaker": null,
+        "excerpt": "AP module: $18 per user per month",
+        "observed": "2026-11-21"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-11-21",
+      "expires": "2026-12-21",
+      "corroborations": 1,
+      "impact": "high",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c005",
+      "type": "pricing",
+      "text": "Tallyline is discounting first-year contracts up to 30% in Q4 to close mid-market deals.",
+      "entities": [
+        "tallyline"
+      ],
+      "source": "slack",
+      "evidence": {
+        "title": "#deal-desk thread",
+        "speaker": "AE, West region",
+        "excerpt": "they came in 30% off year one to get us out of the deal",
+        "observed": "2026-12-03"
+      },
+      "confidence": "medium",
+      "status": "auto",
+      "sensitivity": "internal",
+      "observed": "2026-12-03",
+      "expires": "2027-01-02",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": "c006",
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c006",
+      "type": "pricing",
+      "text": "Tallyline discounts are capped at 15% in Q4.",
+      "entities": [
+        "tallyline"
+      ],
+      "source": "gong",
+      "evidence": {
+        "title": "Negotiation call, Fernhill Logistics",
+        "speaker": "Prospect CFO",
+        "excerpt": "their rep said fifteen percent is the most they can do this quarter",
+        "observed": "2026-11-30"
+      },
+      "confidence": "low",
+      "status": "disputed",
+      "sensitivity": "restricted",
+      "observed": "2026-11-30",
+      "expires": "2026-12-30",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": "c005",
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c007",
+      "type": "packaging",
+      "text": "Paystream moved its vendor portal from Standard into a paid Premium add-on.",
+      "entities": [
+        "paystream"
+      ],
+      "source": "content",
+      "evidence": {
+        "title": "Paystream changelog: Packaging update",
+        "speaker": null,
+        "excerpt": "Vendor Portal is now part of Paystream Premium",
+        "observed": "2026-12-07"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-12-07",
+      "expires": "2027-02-05",
+      "corroborations": 1,
+      "impact": "high",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c008",
+      "type": "packaging",
+      "text": "Ledgerly launched a Teams tier with approval workflows for companies over 200 employees.",
+      "entities": [
+        "ledgerly"
+      ],
+      "source": "content",
+      "evidence": {
+        "title": "Ledgerly blog: Introducing Teams",
+        "speaker": null,
+        "excerpt": "Teams adds multi-step approvals for growing finance orgs",
+        "observed": "2026-11-25"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-11-25",
+      "expires": "2027-01-24",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c009",
+      "type": "pricing",
+      "text": "64% of surveyed mid-market CFOs prefer a flat platform fee over per-invoice pricing.",
+      "entities": [
+        "acme",
+        "cfo"
+      ],
+      "source": "survey",
+      "evidence": {
+        "title": "Q4 pricing survey (n=112)",
+        "speaker": null,
+        "excerpt": "Flat fee preferred: 64%. Per invoice: 22%. No preference: 14%.",
+        "observed": "2026-11-16"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-11-16",
+      "expires": "2026-12-16",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c010",
+      "type": "pricing",
+      "text": "Controllers say they would pay 15 to 20% more for matching accuracy above 98%.",
+      "entities": [
+        "controller"
+      ],
+      "source": "survey",
+      "evidence": {
+        "title": "Q4 pricing survey (n=112)",
+        "speaker": null,
+        "excerpt": "Willing to pay a premium for 98%+ match accuracy: 58%",
+        "observed": "2026-11-16"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-11-16",
+      "expires": "2026-12-16",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c011",
+      "type": "objection",
+      "text": "Mid-market CFOs push back that Acme's platform fee is too high below 300 invoices a month.",
+      "entities": [
+        "acme",
+        "cfo"
+      ],
+      "source": "gong",
+      "evidence": {
+        "title": "Pricing call, Orchard Freight",
+        "speaker": "CFO, Orchard Freight",
+        "excerpt": "for our volume the platform fee is hard to justify",
+        "observed": "2026-12-08"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "restricted",
+      "observed": "2026-12-08",
+      "expires": "2027-02-06",
+      "corroborations": 7,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c012",
+      "type": "objection",
+      "text": "Controllers worry NorthPeak's native AP module makes a separate AP tool redundant.",
+      "entities": [
+        "northpeak",
+        "controller"
+      ],
+      "source": "gong",
+      "evidence": {
+        "title": "Discovery call, Pinecrest Supply",
+        "speaker": "Controller, Pinecrest Supply",
+        "excerpt": "if NorthPeak does AP now, why would we add another tool",
+        "observed": "2026-12-10"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "restricted",
+      "observed": "2026-12-10",
+      "expires": "2027-02-08",
+      "corroborations": 5,
+      "impact": "high",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c013",
+      "type": "objection",
+      "text": "AP managers ask whether OCR handles handwritten and multi-page invoices.",
+      "entities": [
+        "ap-manager",
+        "acme"
+      ],
+      "source": "gong",
+      "evidence": {
+        "title": "Demo call, Lumen Dental Group",
+        "speaker": "AP Manager",
+        "excerpt": "half our invoices are handwritten or ten pages long",
+        "observed": "2026-11-28"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "restricted",
+      "observed": "2026-11-28",
+      "expires": "2027-01-27",
+      "corroborations": 3,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c014",
+      "type": "objection",
+      "text": "CIOs require SSO and SCIM before security review starts.",
+      "entities": [
+        "cio"
+      ],
+      "source": "slack",
+      "evidence": {
+        "title": "#deal-desk thread",
+        "speaker": "Solutions engineer",
+        "excerpt": "security won't even start without SCIM",
+        "observed": "2026-11-22"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-11-22",
+      "expires": "2027-01-21",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c015",
+      "type": "persona_pain",
+      "text": "Controllers spend 6 to 9 hours a week on manual invoice matching.",
+      "entities": [
+        "controller"
+      ],
+      "source": "granola",
+      "evidence": {
+        "title": "CAB session, October",
+        "speaker": "Controller, CAB member",
+        "excerpt": "I lose a full day a week to matching",
+        "observed": "2026-11-09"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-11-09",
+      "expires": "2027-05-08",
+      "corroborations": 4,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c016",
+      "type": "persona_pain",
+      "text": "AP managers say vendor status calls are their top time sink.",
+      "entities": [
+        "ap-manager"
+      ],
+      "source": "granola",
+      "evidence": {
+        "title": "Customer interview, Redline Foods",
+        "speaker": "AP Manager",
+        "excerpt": "vendors call every day asking where their payment is",
+        "observed": "2026-11-02"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-11-02",
+      "expires": "2027-05-01",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c017",
+      "type": "persona_pain",
+      "text": "CFOs cite audit findings on approvals as the trigger to buy AP automation.",
+      "entities": [
+        "cfo"
+      ],
+      "source": "granola",
+      "evidence": {
+        "title": "Win interview, Halverson Clinics",
+        "speaker": "CFO, Halverson Clinics",
+        "excerpt": "the audit finding was what got the budget approved",
+        "observed": "2026-10-21"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-10-21",
+      "expires": "2027-04-19",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c018",
+      "type": "persona_pain",
+      "text": "CIOs want fewer finance vendors and favor tools that consolidate spend and AP.",
+      "entities": [
+        "cio"
+      ],
+      "source": "analyst",
+      "evidence": {
+        "title": "Meridian Research: Finance Stack Consolidation 2026",
+        "speaker": null,
+        "excerpt": "Licensed summary: consolidation is the top CIO priority for finance tooling",
+        "observed": "2026-10-12"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "licensed",
+      "observed": "2026-10-12",
+      "expires": "2027-04-10",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c019",
+      "type": "win_reason",
+      "text": "Acme wins on time to go live; median 21 days vs Tallyline's 5 months.",
+      "entities": [
+        "acme",
+        "tallyline"
+      ],
+      "source": "crm",
+      "evidence": {
+        "title": "HubSpot closed-won analysis, H2",
+        "speaker": null,
+        "excerpt": "Top closed-won reason vs Tallyline: implementation speed (41%)",
+        "observed": "2026-12-04"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-12-04",
+      "expires": "2027-04-03",
+      "corroborations": 12,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c020",
+      "type": "win_reason",
+      "text": "Acme wins on matching accuracy in head-to-head trials against Paystream.",
+      "entities": [
+        "acme",
+        "paystream"
+      ],
+      "source": "granola",
+      "evidence": {
+        "title": "Win interview, Cobalt Outdoor",
+        "speaker": "Controller, Cobalt Outdoor",
+        "excerpt": "the match rate in the trial settled it",
+        "observed": "2026-11-23"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "restricted",
+      "observed": "2026-11-23",
+      "expires": "2027-03-23",
+      "corroborations": 6,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c021",
+      "type": "win_reason",
+      "text": "Real reason behind 'price' wins: buyers fear per-invoice bills spiking at quarter end.",
+      "entities": [
+        "acme",
+        "paystream"
+      ],
+      "source": "granola",
+      "evidence": {
+        "title": "Win/loss interviews, synthesis",
+        "speaker": null,
+        "excerpt": "Stated reason: price. Real reason: unpredictable invoices at quarter end.",
+        "observed": "2026-11-19"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-11-19",
+      "expires": "2027-03-19",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c022",
+      "type": "loss_reason",
+      "text": "Acme loses sub-200 employee deals to Ledgerly on price.",
+      "entities": [
+        "acme",
+        "ledgerly"
+      ],
+      "source": "crm",
+      "evidence": {
+        "title": "HubSpot closed-lost analysis, H2",
+        "speaker": null,
+        "excerpt": "Lost to Ledgerly: 18 deals, 15 cite price",
+        "observed": "2026-12-04"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-12-04",
+      "expires": "2027-04-03",
+      "corroborations": 15,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c023",
+      "type": "loss_reason",
+      "text": "Acme lost 3 enterprise deals to NorthPeak's bundled AP module in November.",
+      "entities": [
+        "acme",
+        "northpeak"
+      ],
+      "source": "crm",
+      "evidence": {
+        "title": "HubSpot closed-lost, November",
+        "speaker": null,
+        "excerpt": "Competitor: NorthPeak ERP (3)",
+        "observed": "2026-12-06"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-12-06",
+      "expires": "2027-04-05",
+      "corroborations": 1,
+      "impact": "high",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c024",
+      "type": "loss_reason",
+      "text": "Stated loss reason 'no decision' often means the CFO never saw an ROI case.",
+      "entities": [
+        "acme",
+        "cfo"
+      ],
+      "source": "granola",
+      "evidence": {
+        "title": "Loss interview, Westgate Mfg",
+        "speaker": "Controller, Westgate Mfg",
+        "excerpt": "I liked it but never got the numbers in front of our CFO",
+        "observed": "2026-11-12"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "restricted",
+      "observed": "2026-11-12",
+      "expires": "2027-03-12",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c025",
+      "type": "positioning",
+      "text": "Paystream repositioned its homepage from 'AP automation' to 'the finance operations platform'.",
+      "entities": [
+        "paystream"
+      ],
+      "source": "web",
+      "evidence": {
+        "title": "paystream.example homepage diff",
+        "speaker": null,
+        "excerpt": "Headline now: The finance operations platform",
+        "observed": "2026-12-01"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-12-01",
+      "expires": "2027-03-01",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c026",
+      "type": "positioning",
+      "text": "Ledgerly positions on 'AP for everyone' and targets first-time finance hires.",
+      "entities": [
+        "ledgerly"
+      ],
+      "source": "web",
+      "evidence": {
+        "title": "ledgerly.example homepage",
+        "speaker": null,
+        "excerpt": "AP for everyone. Set up in an afternoon.",
+        "observed": "2026-10-28"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-10-28",
+      "expires": "2027-01-26",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c027",
+      "type": "positioning",
+      "text": "Tallyline leads with controls and audit readiness for public companies.",
+      "entities": [
+        "tallyline"
+      ],
+      "source": "web",
+      "evidence": {
+        "title": "tallyline.example/platform",
+        "speaker": null,
+        "excerpt": "Audit-ready AP for public companies",
+        "observed": "2026-10-03"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-10-03",
+      "expires": "2027-01-01",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c028",
+      "type": "feature",
+      "text": "NorthPeak's AP module lacks OCR and relies on email-forwarded PDFs.",
+      "entities": [
+        "northpeak"
+      ],
+      "source": "content",
+      "evidence": {
+        "title": "NorthPeak AP module docs",
+        "speaker": null,
+        "excerpt": "Invoices are received via a dedicated inbox as PDF attachments",
+        "observed": "2026-11-22"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-11-22",
+      "expires": "2027-02-20",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c029",
+      "type": "feature",
+      "text": "Paystream shipped AI-assisted coding of GL lines.",
+      "entities": [
+        "paystream"
+      ],
+      "source": "content",
+      "evidence": {
+        "title": "Paystream release notes 26.11",
+        "speaker": null,
+        "excerpt": "Smart GL coding suggests accounts from invoice history",
+        "observed": "2026-11-27"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-11-27",
+      "expires": "2027-02-25",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c030",
+      "type": "feature",
+      "text": "Ledgerly does not support 3-way matching with receiving documents.",
+      "entities": [
+        "ledgerly"
+      ],
+      "source": "reviews",
+      "evidence": {
+        "title": "Review theme: matching",
+        "speaker": null,
+        "excerpt": "Users note no PO or receipt matching",
+        "observed": "2026-11-14"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-11-14",
+      "expires": "2027-02-12",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c031",
+      "type": "feature",
+      "text": "Acme's OCR accuracy benchmarked at 98.6% on the Q3 test set.",
+      "entities": [
+        "acme"
+      ],
+      "source": "docs",
+      "evidence": {
+        "title": "PRD: Capture v4 results",
+        "speaker": "Product manager, Capture",
+        "excerpt": "Field-level accuracy 98.6% on 12k invoice set",
+        "observed": "2026-10-23"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-10-23",
+      "expires": "2027-01-21",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c032",
+      "type": "message",
+      "text": "Approved pillar: 'Close faster' with proof of 4 days saved at month end.",
+      "entities": [
+        "acme"
+      ],
+      "source": "decks",
+      "evidence": {
+        "title": "Acme messaging framework v3, slide 6",
+        "speaker": null,
+        "excerpt": "Close faster: 4 days back every month",
+        "observed": "2026-11-07"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-11-07",
+      "expires": "2027-03-07",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c033",
+      "type": "message",
+      "text": "Approved pillar: 'Live in weeks' with a 21-day median go-live.",
+      "entities": [
+        "acme"
+      ],
+      "source": "decks",
+      "evidence": {
+        "title": "Acme messaging framework v3, slide 7",
+        "speaker": null,
+        "excerpt": "Live in weeks: 21-day median",
+        "observed": "2026-11-07"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-11-07",
+      "expires": "2027-03-07",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c034",
+      "type": "message",
+      "text": "Battlecard line vs Paystream: 'Your bill shouldn't grow faster than your business.'",
+      "entities": [
+        "acme",
+        "paystream"
+      ],
+      "source": "decks",
+      "evidence": {
+        "title": "Paystream battlecard, updated",
+        "speaker": null,
+        "excerpt": "Your bill shouldn't grow faster than your business",
+        "observed": "2026-12-08"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-12-08",
+      "expires": "2027-04-07",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c035",
+      "type": "market_event",
+      "text": "Paystream raised a $90M Series D led by Cobalt Ridge Partners.",
+      "entities": [
+        "paystream"
+      ],
+      "source": "signals",
+      "evidence": {
+        "title": "Finance Ops Weekly",
+        "speaker": null,
+        "excerpt": "Paystream closes $90M Series D",
+        "observed": "2026-11-08"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-11-08",
+      "expires": "2027-11-08",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c036",
+      "type": "market_event",
+      "text": "Paystream posted 14 enterprise AE roles in 30 days, signaling an upmarket push.",
+      "entities": [
+        "paystream"
+      ],
+      "source": "signals",
+      "evidence": {
+        "title": "Job board feed",
+        "speaker": null,
+        "excerpt": "14 open roles: Enterprise Account Executive",
+        "observed": "2026-12-05"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-12-05",
+      "expires": "2027-12-05",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c037",
+      "type": "market_event",
+      "text": "Ledgerly hired a former Tallyline VP as Chief Revenue Officer.",
+      "entities": [
+        "ledgerly",
+        "tallyline"
+      ],
+      "source": "signals",
+      "evidence": {
+        "title": "CFO Signal: People moves",
+        "speaker": null,
+        "excerpt": "Ledgerly names new CRO",
+        "observed": "2026-11-17"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-11-17",
+      "expires": "2027-11-17",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c038",
+      "type": "market_event",
+      "text": "New e-invoicing mandate proposals would require structured invoices for B2B by 2028.",
+      "entities": [],
+      "source": "press",
+      "evidence": {
+        "title": "AP Today: E-invoicing mandates",
+        "speaker": null,
+        "excerpt": "Regulators float structured e-invoicing timelines",
+        "observed": "2026-12-02"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-12-02",
+      "expires": "2027-12-02",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c039",
+      "type": "analyst",
+      "text": "Meridian Research names Acme a 'Strong Performer' in mid-market AP automation.",
+      "entities": [
+        "acme",
+        "paystream",
+        "tallyline"
+      ],
+      "source": "analyst",
+      "evidence": {
+        "title": "Meridian Research: Mid-Market AP Automation Wave 2026",
+        "speaker": null,
+        "excerpt": "Licensed. Summary only: Acme rated Strong Performer",
+        "observed": "2026-10-15"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "licensed",
+      "observed": "2026-10-15",
+      "expires": "2027-10-15",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c040",
+      "type": "analyst",
+      "text": "Corvid Advisory expects ERP vendors to bundle AP and squeeze standalone tools by 2028.",
+      "entities": [
+        "northpeak"
+      ],
+      "source": "analyst",
+      "evidence": {
+        "title": "Corvid Advisory: ERP Suites Strike Back",
+        "speaker": null,
+        "excerpt": "Licensed. Summary only: suite bundling pressure rises",
+        "observed": "2026-11-24"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "licensed",
+      "observed": "2026-11-24",
+      "expires": "2027-11-24",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c041",
+      "type": "partner",
+      "text": "NorthPeak remains Acme's top integration: 61% of mid-market customers sync to NorthPeak.",
+      "entities": [
+        "northpeak",
+        "acme"
+      ],
+      "source": "crm",
+      "evidence": {
+        "title": "HubSpot integration field report",
+        "speaker": null,
+        "excerpt": "ERP = NorthPeak: 61% of mid-market accounts",
+        "observed": "2026-12-03"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-12-03",
+      "expires": "2027-04-02",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c042",
+      "type": "partner",
+      "text": "NorthPeak's marketplace now lists its own AP module above partner apps.",
+      "entities": [
+        "northpeak"
+      ],
+      "source": "partners",
+      "evidence": {
+        "title": "NorthPeak marketplace, AP category",
+        "speaker": null,
+        "excerpt": "Featured: NorthPeak AP (native)",
+        "observed": "2026-12-08"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-12-08",
+      "expires": "2027-04-07",
+      "corroborations": 1,
+      "impact": "high",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c043",
+      "type": "partner",
+      "text": "Harbor Bank will co-fund a virtual card rebate campaign in Q1.",
+      "entities": [
+        "harbor",
+        "acme"
+      ],
+      "source": "slack",
+      "evidence": {
+        "title": "#partners thread",
+        "speaker": "Partner manager",
+        "excerpt": "Harbor confirmed co-funding for the Q1 card rebate push",
+        "observed": "2026-11-29"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "internal",
+      "observed": "2026-11-29",
+      "expires": "2027-03-29",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c044",
+      "type": "partner",
+      "text": "Brightwire launched bill pay, overlapping with Acme for companies under 100 employees.",
+      "entities": [
+        "brightwire"
+      ],
+      "source": "partners",
+      "evidence": {
+        "title": "Brightwire launch post",
+        "speaker": null,
+        "excerpt": "Brightwire Bill Pay is now available",
+        "observed": "2026-11-26"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-11-26",
+      "expires": "2027-03-26",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c045",
+      "type": "review_theme",
+      "text": "Paystream reviewers complain about surprise overage charges.",
+      "entities": [
+        "paystream"
+      ],
+      "source": "reviews",
+      "evidence": {
+        "title": "Review theme: billing",
+        "speaker": null,
+        "excerpt": "Recurring complaint: overage fees at quarter end (31 reviews)",
+        "observed": "2026-11-30"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-11-30",
+      "expires": "2027-02-28",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c046",
+      "type": "review_theme",
+      "text": "Ledgerly reviewers praise setup speed but flag weak support.",
+      "entities": [
+        "ledgerly"
+      ],
+      "source": "reviews",
+      "evidence": {
+        "title": "Review theme: onboarding and support",
+        "speaker": null,
+        "excerpt": "Setup in a day; support replies slow (44 reviews)",
+        "observed": "2026-11-30"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-11-30",
+      "expires": "2027-02-28",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c047",
+      "type": "review_theme",
+      "text": "Tallyline reviewers cite long implementations and consultant costs.",
+      "entities": [
+        "tallyline"
+      ],
+      "source": "reviews",
+      "evidence": {
+        "title": "Review theme: implementation",
+        "speaker": null,
+        "excerpt": "Implementation took 6+ months (27 reviews)",
+        "observed": "2026-11-02"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-11-02",
+      "expires": "2027-01-31",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c048",
+      "type": "search",
+      "text": "AI answers for 'best AP automation for mid-market' cite Paystream in 7 of 10 responses, Acme in 3.",
+      "entities": [
+        "paystream",
+        "acme"
+      ],
+      "source": "search",
+      "evidence": {
+        "title": "AI answer sample, 10 runs",
+        "speaker": null,
+        "excerpt": "Citation share: Paystream 70%, Acme 30%",
+        "observed": "2026-12-07"
+      },
+      "confidence": "medium",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-12-07",
+      "expires": "2027-01-06",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c049",
+      "type": "search",
+      "text": "Acme ranks top 3 for 'invoice matching software' but not for 'AP automation pricing'.",
+      "entities": [
+        "acme"
+      ],
+      "source": "search",
+      "evidence": {
+        "title": "SERP tracker, weekly",
+        "speaker": null,
+        "excerpt": "Pos 2: invoice matching software. Pos 14: AP automation pricing.",
+        "observed": "2026-12-07"
+      },
+      "confidence": "high",
+      "status": "verified",
+      "sensitivity": "public",
+      "observed": "2026-12-07",
+      "expires": "2027-01-06",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    },
+    {
+      "id": "c050",
+      "type": "finding",
+      "text": "CI Tracker scorecard: Paystream moved from Parity to Loss on vendor portal value after the packaging change.",
+      "entities": [
+        "paystream",
+        "acme"
+      ],
+      "source": "tools",
+      "evidence": {
+        "title": "CI Tracker write-back",
+        "speaker": "CI Tracker",
+        "excerpt": "Vendor portal: Parity -> Win for Acme (Paystream now paywalls it)",
+        "observed": "2026-12-08"
+      },
+      "confidence": "medium",
+      "status": "auto",
+      "sensitivity": "internal",
+      "observed": "2026-12-08",
+      "expires": "2027-03-08",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": "ci"
+    },
+    {
+      "id": "c051",
+      "type": "finding",
+      "text": "GTM Simulator: 'Predictable cost' beat 'Close faster' with CFOs by 18 points.",
+      "entities": [
+        "acme",
+        "cfo"
+      ],
+      "source": "tools",
+      "evidence": {
+        "title": "GTM Simulator run 42",
+        "speaker": "GTM Simulator",
+        "excerpt": "Variant B (Predictable cost) preference 61% vs 43%",
+        "observed": "2026-12-06"
+      },
+      "confidence": "medium",
+      "status": "auto",
+      "sensitivity": "internal",
+      "observed": "2026-12-06",
+      "expires": "2027-03-06",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": "gtm"
+    },
+    {
+      "id": "c052",
+      "type": "finding",
+      "text": "Win/Loss Engine: implementation fear appears in 38% of losses but only 9% of CRM loss reasons.",
+      "entities": [
+        "acme"
+      ],
+      "source": "tools",
+      "evidence": {
+        "title": "Win/Loss Engine theme report",
+        "speaker": "Win/Loss Engine",
+        "excerpt": "Interview-coded 38% vs CRM-coded 9%",
+        "observed": "2026-12-03"
+      },
+      "confidence": "medium",
+      "status": "auto",
+      "sensitivity": "internal",
+      "observed": "2026-12-03",
+      "expires": "2027-03-03",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": "winloss"
+    },
+    {
+      "id": "c053",
+      "type": "finding",
+      "text": "Attribution: the 'Paystream overage calculator' asset influenced 22% of Q4 pipeline vs Paystream.",
+      "entities": [
+        "acme",
+        "paystream"
+      ],
+      "source": "tools",
+      "evidence": {
+        "title": "Attribution optimization tab",
+        "speaker": "Attribution",
+        "excerpt": "Asset influence: 22% of competitive pipeline",
+        "observed": "2026-12-05"
+      },
+      "confidence": "medium",
+      "status": "auto",
+      "sensitivity": "internal",
+      "observed": "2026-12-05",
+      "expires": "2027-03-05",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": "attribution"
+    },
+    {
+      "id": "c054",
+      "type": "finding",
+      "text": "Pricing Lab recommends a Starter plan near $750 a month to defend against Ledgerly below 300 invoices.",
+      "entities": [
+        "acme",
+        "ledgerly"
+      ],
+      "source": "tools",
+      "evidence": {
+        "title": "Pricing Lab recommendation",
+        "speaker": "Pricing Lab",
+        "excerpt": "Starter band $650 to $850, 300 invoice cap",
+        "observed": "2026-12-10"
+      },
+      "confidence": "low",
+      "status": "auto",
+      "sensitivity": "internal",
+      "observed": "2026-12-10",
+      "expires": "2027-03-10",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": "pricing"
+    },
+    {
+      "id": "c055",
+      "type": "finding",
+      "text": "Prospecting Agents: CFO replies doubled when emails led with overage risk instead of close speed.",
+      "entities": [
+        "cfo"
+      ],
+      "source": "tools",
+      "evidence": {
+        "title": "Prospecting Agents weekly report",
+        "speaker": "Prospecting Agents",
+        "excerpt": "Reply rate 4.1% vs 2.0%",
+        "observed": "2026-12-09"
+      },
+      "confidence": "medium",
+      "status": "auto",
+      "sensitivity": "internal",
+      "observed": "2026-12-09",
+      "expires": "2027-03-09",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": "prospecting"
+    },
+    {
+      "id": "c056",
+      "type": "pricing",
+      "text": "Paystream Standard is $2.10 per invoice.",
+      "entities": [
+        "paystream"
+      ],
+      "source": "web",
+      "evidence": {
+        "title": "paystream.example/pricing snapshot",
+        "speaker": null,
+        "excerpt": "Standard: $2.10 per invoice",
+        "observed": "2026-10-09"
+      },
+      "confidence": "high",
+      "status": "retired",
+      "sensitivity": "public",
+      "observed": "2026-10-09",
+      "expires": "2026-11-08",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": "c001",
+      "tool": null
+    },
+    {
+      "id": "c057",
+      "type": "objection",
+      "text": "Prospects ask whether Acme integrates with Brightwire cards.",
+      "entities": [
+        "brightwire",
+        "acme"
+      ],
+      "source": "slack",
+      "evidence": {
+        "title": "#competitive thread",
+        "speaker": "AE, Central",
+        "excerpt": "does Acme work with Brightwire cards?",
+        "observed": "2026-09-08"
+      },
+      "confidence": "low",
+      "status": "auto",
+      "sensitivity": "internal",
+      "observed": "2026-09-08",
+      "expires": "2026-11-07",
+      "corroborations": 1,
+      "impact": "normal",
+      "conflict": null,
+      "superseded_by": null,
+      "tool": null
+    }
+  ],
+  "packs": [
+    {
+      "id": "ci",
+      "name": "Competitive Intel Tracker",
+      "types": [
+        "pricing",
+        "packaging",
+        "positioning",
+        "feature",
+        "market_event",
+        "review_theme",
+        "partner",
+        "analyst",
+        "finding"
+      ],
+      "includes": [
+        "companies",
+        "features",
+        "plans"
+      ],
+      "budget": 8000,
+      "writes": "Win / Parity / Loss scorecards, battlecard deltas"
+    },
+    {
+      "id": "pricing",
+      "name": "Pricing Lab",
+      "types": [
+        "pricing",
+        "packaging",
+        "objection",
+        "win_reason",
+        "loss_reason",
+        "review_theme",
+        "finding"
+      ],
+      "includes": [
+        "plans",
+        "personas"
+      ],
+      "budget": 8000,
+      "writes": "Recommended model, price bands, value messaging"
+    },
+    {
+      "id": "gtm",
+      "name": "GTM Simulator",
+      "types": [
+        "message",
+        "positioning",
+        "persona_pain",
+        "objection",
+        "finding"
+      ],
+      "includes": [
+        "personas",
+        "messages",
+        "features"
+      ],
+      "budget": 6000,
+      "writes": "Variant scores by persona, losing claims"
+    },
+    {
+      "id": "winloss",
+      "name": "Win/Loss Engine",
+      "types": [
+        "win_reason",
+        "loss_reason",
+        "objection",
+        "persona_pain",
+        "finding"
+      ],
+      "includes": [
+        "personas",
+        "companies"
+      ],
+      "budget": 8000,
+      "writes": "Win and loss themes, stated vs real reasons"
+    },
+    {
+      "id": "attribution",
+      "name": "Full-Funnel Attribution",
+      "types": [
+        "message",
+        "market_event",
+        "partner",
+        "finding"
+      ],
+      "includes": [
+        "messages"
+      ],
+      "budget": 4000,
+      "writes": "Winning assets and channels, kill and double-down lists"
+    },
+    {
+      "id": "aisearch",
+      "name": "AI Search Visibility",
+      "types": [
+        "search",
+        "positioning",
+        "message",
+        "analyst"
+      ],
+      "includes": [
+        "companies",
+        "messages"
+      ],
+      "budget": 4000,
+      "writes": "Citation share by topic, gaps vs competitors"
+    },
+    {
+      "id": "prospecting",
+      "name": "Prospecting Agents",
+      "types": [
+        "message",
+        "persona_pain",
+        "objection",
+        "win_reason",
+        "review_theme",
+        "finding"
+      ],
+      "includes": [
+        "personas",
+        "messages"
+      ],
+      "budget": 4000,
+      "writes": "Reply rates and objections by persona"
+    }
+  ]
+}
