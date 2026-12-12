@@ -12,15 +12,17 @@ Hivemind is one knowledge layer that every tool reads from. It collects internal
 
 ## What's in the demo
 
+Built on the same design system as the [GTM Simulator](https://jamesallgood99.github.io/gtm-simulator/), with the same project ribbon and a guided tour on first visit.
+
 | View | What it shows |
 | --- | --- |
-| Overview | High-impact changes this week, claims served, and the context pack each tool gets |
+| Overview | High-impact changes this week, and a coverage matrix showing which tools are working blind on which topics |
 | Sources | 16 internal and external sources with scope, method and refresh cadence |
-| Entities | Competitors, partners, frenemies and personas. NorthPeak ERP is a partner in mid-market and a competitor in enterprise |
 | Claims | Search every claim with its evidence: source, speaker, excerpt, confidence, freshness |
-| Review queue | Conflicts, expired claims, low-confidence extractions and tool write-backs. Approve, edit or retire |
-| Context packs | Build the pack for any tool by segment, company set, age and sensitivity, then copy the JSON |
+| Review | Conflicts, expired claims, low-confidence extractions and tool write-backs. Approve, edit or retire, with undo |
+| Context packs | Build the pack for any tool by segment, company set, age and sensitivity, then copy or download the JSON |
 | API and MCP | The five operations every tool uses, with a live sample |
+| Companies and personas | Competitors, partners and frenemies with Win / Parity / Loss records. NorthPeak ERP is a partner in mid-market and a competitor in enterprise |
 
 ## The rules that make it trustworthy
 
@@ -44,12 +46,13 @@ Hivemind is one knowledge layer that every tool reads from. It collects internal
 
 ## Run it
 
-The web app is static. Serve the folder and open it:
+The web app is React and Vite, like the GTM Simulator:
 
 ```bash
-npx serve .
-# or: python3 -m http.server
+cd app && npm install && npm run dev
 ```
+
+`npm run build` writes a static site to `app/dist`. The Pages workflow builds and deploys it on every push to `main`. Add `?tour` to the URL to replay the tour.
 
 ### Connect it to Claude or any agent (MCP)
 
@@ -75,8 +78,8 @@ Tools: `get_context_pack`, `search_claims`, `get_entity`, `whats_changed`, `writ
 ## Repo layout
 
 ```
-index.html                 the web app
-core/hivemind-core.js      ranking, freshness, pack building; shared by app and MCP server
+app/                       the web app (React + Vite)
+core/hivemind-core.mjs     ranking, freshness, pack building; shared by app and MCP server
 data/hivemind.json         the Acme Corp demo hive
 scripts/build_data.py      regenerates the demo data
 mcp-server/                MCP server and smoke test

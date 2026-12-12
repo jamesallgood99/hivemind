@@ -8,12 +8,15 @@
  * Findings written by tools go to HIVEMIND_FINDINGS (default ../data/findings.local.json)
  * and enter the review queue with status "auto".
  */
-const fs = require('fs');
-const path = require('path');
-const { McpServer } = require('@modelcontextprotocol/sdk/server/mcp.js');
-const { StdioServerTransport } = require('@modelcontextprotocol/sdk/server/stdio.js');
-const { z } = require('zod');
-const H = require('../core/hivemind-core.js');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { z } from 'zod';
+import H from '../core/hivemind-core.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const DATA_PATH = process.env.HIVEMIND_DATA || path.join(__dirname, '..', 'data', 'hivemind.json');
 const FINDINGS_PATH = process.env.HIVEMIND_FINDINGS || path.join(__dirname, '..', 'data', 'findings.local.json');

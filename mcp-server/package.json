@@ -2,7 +2,7 @@
   "name": "hivemind-mcp",
   "version": "0.1.0",
   "description": "MCP server that serves Hivemind context packs and cited claims to agents and Claude",
-  "type": "commonjs",
+  "type": "module",
   "main": "server.js",
   "bin": { "hivemind-mcp": "server.js" },
   "scripts": {

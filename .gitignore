@@ -1,3 +1,5 @@
 node_modules/
+dist/
+app/public/data/
 data/findings.local.json
 .DS_Store
