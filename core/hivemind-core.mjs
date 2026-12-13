@@ -96,6 +96,18 @@ function buildPack(data, toolId, opts = {}) {
     claims: [],
     write_back: preset.writes
   };
+  // Foundation: every pack starts from the company knowledge doc, and names the doc versions it was built on.
+  const docs = data.documents || [];
+  const kb = docs.find(d => d.kind === 'company');
+  if (kb) {
+    pack.foundation = {
+      company: kb.sections.map(sec => ({ heading: sec.heading, items: sec.items })),
+      documents: docs.filter(d => d.kind === 'company' || d.kind === 'pricing'
+        || (d.kind === 'persona' && preset.includes.includes('personas'))
+        || (d.kind === 'messaging' && preset.includes.includes('messages')))
+        .map(d => ({ title: d.title, version: d.version, updated: d.updated }))
+    };
+  }
   if (preset.includes.includes('personas')) pack.entities.personas = data.personas.filter(p => p.segment === segment || segment === 'all');
   if (preset.includes.includes('plans')) pack.entities.plans = data.plans.filter(p => companies.some(c => c.id === p.company));
   if (preset.includes.includes('features')) pack.entities.features = data.features;

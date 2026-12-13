@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import H from './lib.js';
 import Tour from './components/Tour.jsx';
+import DocumentsView from './components/Documents.jsx';
 import { Icon } from './components/ui.jsx';
 import {
   OverviewView, SourcesView, CompaniesView, PersonasView, EntityView,
@@ -15,6 +16,7 @@ const NAV = [
     { id: 'overview', label: 'Overview', hint: 'this week', icon: 'overview' },
   ] },
   { group: 'Hive', items: [
+    { id: 'documents', label: 'Documents', hint: 'foundation', icon: 'doc' },
     { id: 'sources', label: 'Sources', hint: 'inputs', icon: 'sources' },
     { id: 'claims', label: 'Claims', hint: 'with receipts', icon: 'claims' },
     { id: 'review', label: 'Review', hint: 'needs you', icon: 'review' },
@@ -50,6 +52,7 @@ export default function App() {
   const [filters, setFilters] = useState({ q: '', type: '', source: '', retired: false });
   const [pack, setPack] = useState({ tool: 'ci', segment: 'mid-market', maxAgeDays: 120, allowRestricted: true, competitors: [] });
   const [toastMsg, setToastMsg] = useState(null);
+  const [docSel, setDocSel] = useState(null);
 
   useEffect(() => {
     fetch('./data/hivemind.json').then((r) => r.json()).then(setBase)
@@ -72,8 +75,9 @@ export default function App() {
 
   const saveEdits = (next) => { setEdits(next); store.set(EDITS_KEY, next); };
   const toast = useCallback((msg, undo) => setToastMsg({ msg, undo }), []);
-  const go = useCallback((view, tool, f) => {
+  const go = useCallback((view, tool, f, doc) => {
     if (tool) setPack((p) => ({ ...p, tool }));
+    if (doc) setDocSel(doc);
     if (f) setFilters((x) => ({ ...x, q: '', type: '', ...f }));
     location.hash = view;
   }, []);
@@ -99,6 +103,7 @@ export default function App() {
   const props = { data, go, onEntity, toast };
   const view = {
     overview: <OverviewView {...props} />,
+    documents: <DocumentsView {...props} selected={docSel} select={setDocSel} />,
     sources: <SourcesView {...props} />,
     claims: <ClaimsView {...props} filters={filters} setFilters={setFilters} />,
     review: <ReviewView {...props} decide={decide} edits={edits} reset={reset} />,

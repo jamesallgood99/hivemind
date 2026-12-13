@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import H from '../lib.js';
 import Claim, { fmtDate, sourceVars, entityName } from './Claim.jsx';
 import { Icon, scoreTint, variantVars } from './ui.jsx';
+import { DocChange } from './Documents.jsx';
 
 // Claim types grouped the way a PMM thinks about them; used by the coverage matrix.
 export const GROUPS = [
@@ -71,6 +72,32 @@ export function OverviewView({ data, go, onEntity, toast }) {
         <div className="kpi"><b>{changed.length}</b><span>new claims in the last 7 days</span></div>
         <div className="kpi"><b style={{ color: 'var(--flag-ink)' }}>{queue.length}</b><span>waiting for a human</span></div>
       </div>
+
+      {(() => {
+        const doc = (data.documents || []).find((d) => d.status === 'updated' && d.kind === 'persona');
+        if (!doc) return null;
+        const crit = doc.changes.find((c) => c.section.startsWith('Buying criteria')) ?? doc.changes[0];
+        const tools = data.packs.filter((p) => doc.affects?.includes(p.id));
+        return (
+          <section className="section">
+            <div className="section-head"><h2>Persona updated</h2><p>{fmtDate(doc.updated)} · {doc.title.replace('Persona: ', '')} {doc.previous} → {doc.version}</p></div>
+            <div className="panel persona-update">
+              <div>
+                <span className="chip hot">Significant change</span>
+                <h3>CFOs now buy on predictable cost first, not speed.</h3>
+                <p>The CFO persona moved budget predictability to the top of the buying criteria and added quarter-end bill spikes as a pain. Four sources point the same way: the pricing survey, win/loss interviews, a GTM Simulator run and Prospecting Agents reply rates.</p>
+                <p>Messaging still leads with “Close faster.” The {tools.length} tools that read this persona get v3 in their next context pack.</p>
+                <div className="trace" style={{ marginTop: 0 }}>{tools.map((t) => <span key={t.id} className="chip src-a">{t.name}</span>)}</div>
+                <div className="actions">
+                  <button className="btn primary small" onClick={() => go('documents', null, null, doc.id)}>See the change and evidence</button>
+                  <button className="btn small" onClick={() => go('packs', 'gtm')}>Open GTM Simulator pack</button>
+                </div>
+              </div>
+              <DocChange change={crit} />
+            </div>
+          </section>
+        );
+      })()}
 
       <Section title="Coverage by tool" sub="Read this before you trust a tool's output. A thin cell means that tool is working blind on that topic.">
         <div className="panel matrix-wrap">
@@ -167,6 +194,13 @@ export function SourcesView({ data, go }) {
   return (
     <>
       <Head title="Sources" sub="Internal sources carry customer truth. External sources carry market truth. Each has a connector, an allowlisted scope and a refresh cadence. Connectors are simulated in this demo." />
+      <div className="reco" style={{ ...variantVars(2), marginTop: 0, marginBottom: 20 }}>
+        <span className="reco-icon"><Icon name="doc" /></span>
+        <div style={{ flex: 1 }}>
+          <p><b>Foundation documents come first.</b> {(data.documents || []).length} documents, including the company knowledge base and {(data.documents || []).filter((d) => d.kind === 'persona').length} personas, define what Acme believes. Every source below is checked against them.</p>
+          <p className="caveat"><button className="toggle-link" onClick={() => go('documents')}>Open documents</button></p>
+        </div>
+      </div>
       <Section title="Internal" sub="Calls, notes, Slack, decks, docs, CRM and tool write-backs">{table('internal')}</Section>
       <Section title="External" sub="Competitors, trade press, analysts, reviews, search and partners">{table('external')}</Section>
     </>

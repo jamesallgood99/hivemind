@@ -16,7 +16,8 @@ Built on the same design system as the [GTM Simulator](https://jamesallgood99.gi
 
 | View | What it shows |
 | --- | --- |
-| Overview | High-impact changes this week, and a coverage matrix showing which tools are working blind on which topics |
+| Documents | The foundation: company knowledge base, personas, messaging framework, pricing sheet and PRDs. Shows what Hivemind extracted from each, version diffs and the evidence behind a change. Drop in a Markdown persona to see it parsed |
+| Overview | The CFO persona update and why it matters, high-impact changes this week, and a coverage matrix showing which tools are working blind on which topics |
 | Sources | 16 internal and external sources with scope, method and refresh cadence |
 | Claims | Search every claim with its evidence: source, speaker, excerpt, confidence, freshness |
 | Review | Conflicts, expired claims, low-confidence extractions and tool write-backs. Approve, edit or retire, with undo |
@@ -26,6 +27,7 @@ Built on the same design system as the [GTM Simulator](https://jamesallgood99.gi
 
 ## The rules that make it trustworthy
 
+- **Documents come first.** Every context pack starts from the company knowledge base and names the persona and messaging versions it was built on.
 - **No source, no claim.** Nothing is served without evidence attached.
 - **Everything expires.** Pricing claims expire in 30 days, positioning in 90. Expired claims drop out of packs until someone reverifies them.
 - **Conflicts stay visible.** When two sources disagree, both claims stay and the conflict goes to a human.

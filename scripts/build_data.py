@@ -86,8 +86,10 @@ COMPANIES = [
 ]
 
 PERSONAS = [
-    {"id": "cfo", "name": "CFO", "segment": "mid-market", "pains": ["Close takes too long", "No cash visibility", "Audit risk"],
-     "criteria": ["Time to value", "Total cost", "Controls"]},
+    {"id": "cfo", "name": "CFO", "segment": "mid-market",
+     "pains": ["Per-invoice bills spike at quarter end", "Close takes too long", "No cash visibility", "Audit risk"],
+     "criteria": ["Predictable total cost", "Time to value", "Controls"],
+     "version": "v3", "updated": d(2), "doc": "persona-cfo"},
     {"id": "controller", "name": "Controller", "segment": "mid-market", "pains": ["Manual matching", "Approval bottlenecks", "Month-end crunch"],
      "criteria": ["Matching accuracy", "ERP sync", "Ease of use"]},
     {"id": "ap-manager", "name": "AP Manager", "segment": "mid-market", "pains": ["Paper invoices", "Vendor calls", "Duplicate payments"],
@@ -233,6 +235,9 @@ C = [
      "AI answer sample, 10 runs", None, "Citation share: Paystream 70%, Acme 30%", "medium", "verified", "public", {}),
     ("search", "Acme ranks top 3 for 'invoice matching software' but not for 'AP automation pricing'.", ["acme"], "search", 5,
      "SERP tracker, weekly", None, "Pos 2: invoice matching software. Pos 14: AP automation pricing.", "high", "verified", "public", {}),
+    # Foundation document updates
+    ("persona_pain", "CFO persona v3: budget predictability replaced close speed as the CFO's top buying criterion.", ["cfo", "acme"], "docs", 2,
+     "Persona: Mid-market CFO v3 (changed: buying criteria, pains, messaging)", "PMM lead", "Buying criteria, ranked: 1. Predictable total cost 2. Time to value 3. Controls", "high", "verified", "internal", {"impact": "high", "corroborations": 4}),
     # Tool write-backs
     ("finding", "CI Tracker scorecard: Paystream moved from Parity to Loss on vendor portal value after the packaging change.", ["paystream", "acme"], "tools", 4,
      "CI Tracker write-back", "CI Tracker", "Vendor portal: Parity -> Win for Acme (Paystream now paywalls it)", "medium", "auto", "internal", {"tool": "ci"}),
@@ -296,12 +301,98 @@ PACKS = [
      "includes": ["personas", "messages"], "budget": 4000, "writes": "Reply rates and objections by persona"},
 ]
 
+# ---------------------------------------------------------------- foundation documents
+# The ground truth every other claim is checked against: company knowledge, personas,
+# messaging and pricing. Sections are what Hivemind extracted from each file.
+def cid(text):
+    return next(c["id"] for c in claims if c["text"] == text)
+
+DOCUMENTS = [
+    {"id": "company-knowledge", "kind": "company", "title": "Acme Corp company knowledge base", "file": "acme-company-knowledge-v4.docx",
+     "source": "docs", "owner": "PMM lead", "version": "v4", "updated": d(18), "status": "ingested", "entities": ["acme"],
+     "summary": "What Acme does, who it serves, the product line, features, differentiators and proof points. Every context pack starts here.",
+     "sections": [
+         {"heading": "What Acme does", "items": ["Acme Ledger automates accounts payable for mid-market finance teams: invoice capture, matching, approvals and payments in one platform.",
+                                                  "Priced as a flat platform fee by invoice tier, not per invoice."]},
+         {"heading": "Products", "items": ["Acme Ledger Core: capture, matching, approvals, up to 1,000 invoices a month", "Acme Ledger Pro: adds global payments and advanced controls, up to 4,000 invoices", "Acme Pay: virtual cards and payment rails, with Harbor Bank"]},
+         {"heading": "Key features", "items": ["Invoice capture with 98.6% field accuracy", "3-way matching against POs and receipts", "Approval workflows with full audit trail", "Two-way ERP sync, NorthPeak ERP first", "Global payments in 40 currencies", "Vendor portal included in every plan"]},
+         {"heading": "Ideal customer", "items": ["200 to 2,000 employees", "1,000 to 4,000 invoices a month", "Finance team of 3 to 15 on NorthPeak or a similar mid-market ERP"]},
+         {"heading": "Differentiators", "items": ["Live in 21 days, median", "One predictable fee", "Matching accuracy above 98%"]},
+         {"heading": "What we don't do", "items": ["Expense management and corporate cards for employees", "Full ERP general ledger"]},
+     ]},
+    {"id": "persona-cfo", "kind": "persona", "title": "Persona: Mid-market CFO", "file": "persona-cfo-v3.md",
+     "source": "docs", "owner": "PMM lead", "version": "v3", "previous": "v2", "updated": d(2), "status": "updated", "entities": ["cfo"],
+     "summary": "Budget predictability is now the CFO's first buying criterion, ahead of time to value. This changes what we lead with.",
+     "sections": [
+         {"heading": "Role", "items": ["Owns the AP budget and signs the contract", "Reports AP cost and close timing to the board"]},
+         {"heading": "Pains", "items": ["Per-invoice bills spike at quarter end", "Close takes too long", "No cash visibility", "Audit risk"]},
+         {"heading": "Buying criteria, ranked", "items": ["Predictable total cost", "Time to value", "Controls"]},
+         {"heading": "Words they use", "items": ["\"I can't budget for a bill that moves\"", "\"Show me year two, not year one\""]},
+         {"heading": "Messaging", "items": ["Lead with predictable cost, then speed", "Bring the overage math vs per-invoice pricing", "Don't open with close speed alone"]},
+     ],
+     "changes": [
+         {"section": "Buying criteria, ranked", "before": ["Time to value", "Total cost", "Controls"], "after": ["Predictable total cost", "Time to value", "Controls"]},
+         {"section": "Pains", "before": [], "after": ["Per-invoice bills spike at quarter end"]},
+         {"section": "Messaging", "before": ["Lead with close speed"], "after": ["Lead with predictable cost, then speed", "Bring the overage math vs per-invoice pricing"]},
+     ],
+     "why": [cid("64% of surveyed mid-market CFOs prefer a flat platform fee over per-invoice pricing."),
+             cid("Real reason behind 'price' wins: buyers fear per-invoice bills spiking at quarter end."),
+             cid("GTM Simulator: 'Predictable cost' beat 'Close faster' with CFOs by 18 points."),
+             cid("Prospecting Agents: CFO replies doubled when emails led with overage risk instead of close speed.")],
+     "affects": ["gtm", "prospecting", "pricing", "winloss"]},
+    {"id": "persona-controller", "kind": "persona", "title": "Persona: Mid-market Controller", "file": "persona-controller-v2.md",
+     "source": "docs", "owner": "PMM lead", "version": "v2", "updated": d(41), "status": "ingested", "entities": ["controller"],
+     "summary": "Runs the AP process day to day and decides on matching accuracy and ERP fit.",
+     "sections": [
+         {"heading": "Pains", "items": ["Manual matching, 6 to 9 hours a week", "Approval bottlenecks", "Month-end crunch"]},
+         {"heading": "Buying criteria, ranked", "items": ["Matching accuracy", "ERP sync", "Ease of use"]},
+     ]},
+    {"id": "persona-ap-manager", "kind": "persona", "title": "Persona: AP Manager", "file": "persona-ap-manager-v2.md",
+     "source": "docs", "owner": "PMM lead", "version": "v2", "updated": d(48), "status": "ingested", "entities": ["ap-manager"],
+     "summary": "Lives in the tool. Cares about capture accuracy, vendor calls and training time.",
+     "sections": [
+         {"heading": "Pains", "items": ["Paper and handwritten invoices", "Vendor status calls", "Duplicate payments"]},
+         {"heading": "Buying criteria, ranked", "items": ["OCR accuracy", "Vendor portal", "Training time"]},
+     ]},
+    {"id": "persona-cio", "kind": "persona", "title": "Persona: Enterprise CIO", "file": "persona-cio-v1.md",
+     "source": "docs", "owner": "Enterprise PMM", "version": "v1", "updated": d(76), "status": "ingested", "entities": ["cio"],
+     "summary": "Gatekeeper in enterprise deals. Security and vendor consolidation first.",
+     "sections": [
+         {"heading": "Pains", "items": ["Too many finance tools", "Security reviews", "Integration debt"]},
+         {"heading": "Buying criteria, ranked", "items": ["SSO and SOC 2", "API depth", "Vendor consolidation"]},
+     ]},
+    {"id": "messaging-framework", "kind": "messaging", "title": "Acme messaging framework", "file": "acme-messaging-framework-v3.pptx",
+     "source": "decks", "owner": "PMM lead", "version": "v3", "updated": d(35), "status": "ingested", "entities": ["acme"],
+     "summary": "Four pillars with approved wording and proof. Pillar order predates the CFO persona update.",
+     "sections": [{"heading": "Pillars", "items": [m["pillar"] + ": " + m["value"] for m in MESSAGES]}]},
+    {"id": "pricing-sheet", "kind": "pricing", "title": "Pricing and packaging sheet", "file": "acme-pricing-2026.xlsx",
+     "source": "docs", "owner": "Pricing PMM", "version": "2026.2", "updated": d(60), "status": "ingested", "entities": ["acme"],
+     "summary": "Plans, invoice tiers, list prices and discount guardrails.",
+     "sections": [{"heading": "Plans", "items": [p["plan"] + ": " + p["price"] + ", " + p["model"] for p in PLANS if p["company"] == "acme"]},
+                  {"heading": "Discount guardrails", "items": ["Up to 10% for annual prepay", "Up to 20% with deal desk approval"]}]},
+    {"id": "prd-capture", "kind": "product", "title": "PRD: Capture v4", "file": "prd-capture-v4.md",
+     "source": "docs", "owner": "Product manager, Capture", "version": "v4", "updated": d(50), "status": "ingested", "entities": ["acme"],
+     "summary": "Invoice capture accuracy results and the handwritten-invoice roadmap.",
+     "sections": [{"heading": "Results", "items": ["98.6% field accuracy on a 12,000 invoice test set"]},
+                  {"heading": "Roadmap", "items": ["Handwritten invoices in Q2", "Multi-page invoices above 10 pages in Q3"]}]},
+]
+# Claims each document anchors: persona docs by persona, the rest by the claim types they define.
+DOC_TYPES = {"company": {"feature", "positioning", "message", "win_reason"}, "messaging": {"message", "search"},
+             "pricing": {"pricing", "packaging", "objection"}, "product": {"feature"}}
+for doc in DOCUMENTS:
+    if doc["kind"] == "persona":
+        n = sum(1 for c in claims if set(c["entities"]) & set(doc["entities"]) and c["status"] != "retired")
+    else:
+        n = sum(1 for c in claims if "acme" in c["entities"] and c["type"] in DOC_TYPES[doc["kind"]] and c["status"] != "retired")
+    doc["claims"] = n
+
 data = {
     "meta": {"name": "Hivemind", "tagline": "The operating system for product marketing", "company": "Acme Corp",
              "as_of": TODAY.isoformat(), "demo": True,
              "note": "All companies, people, publications and figures are fictional demo data."},
     "sources": SOURCES, "companies": COMPANIES, "personas": PERSONAS, "plans": PLANS,
     "features": FEATURES, "messages": MESSAGES, "claims": claims, "packs": PACKS,
+    "documents": DOCUMENTS,
 }
 
 out = Path(__file__).resolve().parent.parent / "data" / "hivemind.json"
