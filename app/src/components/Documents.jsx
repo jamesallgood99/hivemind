@@ -9,18 +9,21 @@ export const KIND = {
   company: { label: 'Company knowledge', v: 0 },
   persona: { label: 'Persona', v: 2 },
   messaging: { label: 'Messaging', v: 1 },
+  pitch: { label: 'Pitch deck', v: 1 },
   pricing: { label: 'Pricing', v: 3 },
   product: { label: 'Product', v: 0 },
 };
 const GROUPS = [
   { title: 'Company', kinds: ['company'] },
   { title: 'Personas', kinds: ['persona'] },
-  { title: 'Messaging, pricing and product', kinds: ['messaging', 'pricing', 'product'] },
+  { title: 'Messaging and pitch', kinds: ['messaging', 'pitch'] },
+  { title: 'Pricing and product', kinds: ['pricing', 'product'] },
 ];
 
 function guessKind(name) {
   const n = name.toLowerCase();
   if (n.includes('persona')) return 'persona';
+  if (n.includes('pitch') || n.includes('deck') || n.endsWith('.pptx') || n.endsWith('.key')) return 'pitch';
   if (n.includes('pric')) return 'pricing';
   if (n.includes('messag') || n.includes('position')) return 'messaging';
   if (n.includes('prd') || n.includes('spec')) return 'product';
@@ -111,11 +114,11 @@ export default function DocumentsView({ data, selected, select, onEntity, toast 
       <header className="page-head">
         <div>
           <h1>Documents</h1>
-          <p>The foundation. Company knowledge, personas, messaging and pricing docs set what Acme believes. Every claim from calls and the market is checked against them, and every context pack starts from them.</p>
+          <p>The foundation. Company knowledge, personas, messaging, the pitch deck and pricing docs set what Acme believes. Every claim from calls and the market is checked against them, and every context pack starts from them.</p>
         </div>
         <div className="actions">
           <button className="btn primary" onClick={() => input.current?.click()}><Icon name="upload" />Add document</button>
-          <input ref={input} type="file" multiple accept=".md,.markdown,.txt,.docx,.pdf,.pptx" hidden onChange={(e) => { if (e.target.files.length) ingest([...e.target.files]); e.target.value = ''; }} />
+          <input ref={input} type="file" multiple accept=".md,.markdown,.txt,.docx,.pdf,.pptx,.key" hidden onChange={(e) => { if (e.target.files.length) ingest([...e.target.files]); e.target.value = ''; }} />
         </div>
       </header>
 
@@ -126,7 +129,7 @@ export default function DocumentsView({ data, selected, select, onEntity, toast 
         onDrop={(e) => { e.preventDefault(); setDrag(false); if (e.dataTransfer.files.length) ingest([...e.dataTransfer.files]); }}
       >
         <Icon name="upload" />
-        <span><b>Drop a persona doc, company knowledge base or messaging framework.</b> Markdown and text are read in the browser in this demo; Word, PDF and slides are parsed on the server in production.</span>
+        <span><b>Drop a company knowledge base, persona doc, messaging framework or pitch deck.</b> Markdown and text are read in the browser in this demo; Word, PDF and slides are parsed on the server in production.</span>
       </div>
 
       <div className="two-col section doc-layout">
@@ -165,6 +168,18 @@ export default function DocumentsView({ data, selected, select, onEntity, toast 
             <h2 className="doc-title">{doc.title}</h2>
             <p className="note" style={{ margin: '2px 0 10px' }}>{doc.file} · {doc.owner} · {doc.claims} claim{doc.claims === 1 ? '' : 's'} linked</p>
             <p className="doc-summary">{doc.summary}</p>
+
+            {doc.flags && (
+              <div className="doc-block">
+                <div className="panel-title">Out of step with the foundation</div>
+                {doc.flags.map((f) => (
+                  <div key={f} className="reco" style={{ ...variantVars(3), marginTop: 8 }}>
+                    <span className="reco-icon"><Icon name="stress" /></span>
+                    <div><p>{f}</p></div>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {doc.changes && (
               <div className="doc-block">

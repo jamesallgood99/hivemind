@@ -86,7 +86,7 @@ export function OverviewView({ data, go, onEntity, toast }) {
                 <span className="chip hot">Significant change</span>
                 <h3>CFOs now buy on predictable cost first, not speed.</h3>
                 <p>The CFO persona moved budget predictability to the top of the buying criteria and added quarter-end bill spikes as a pain. Four sources point the same way: the pricing survey, win/loss interviews, a GTM Simulator run and Prospecting Agents reply rates.</p>
-                <p>Messaging still leads with “Close faster.” The {tools.length} tools that read this persona get v3 in their next context pack.</p>
+                <p>The messaging framework and the pitch deck still lead with “Close faster.” The {tools.length} tools that read this persona get v3 in their next context pack.</p>
                 <div className="trace" style={{ marginTop: 0 }}>{tools.map((t) => <span key={t.id} className="chip src-a">{t.name}</span>)}</div>
                 <div className="actions">
                   <button className="btn primary small" onClick={() => go('documents', null, null, doc.id)}>See the change and evidence</button>

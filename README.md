@@ -16,7 +16,7 @@ Built on the same design system as the [GTM Simulator](https://jamesallgood99.gi
 
 | View | What it shows |
 | --- | --- |
-| Documents | The foundation: company knowledge base, personas, messaging framework, pricing sheet and PRDs. Shows what Hivemind extracted from each, version diffs and the evidence behind a change. Drop in a Markdown persona to see it parsed |
+| Documents | The foundation: company knowledge base, personas, messaging framework, pitch deck, pricing sheet and PRDs. Flags where a doc is out of step, like a pitch deck that still opens on speed after the CFO persona changed. Shows what Hivemind extracted from each, version diffs and the evidence behind a change. Drop in a Markdown persona to see it parsed |
 | Overview | The CFO persona update and why it matters, high-impact changes this week, and a coverage matrix showing which tools are working blind on which topics |
 | Sources | 16 internal and external sources with scope, method and refresh cadence |
 | Claims | Search every claim with its evidence: source, speaker, excerpt, confidence, freshness |

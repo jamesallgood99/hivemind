@@ -365,6 +365,16 @@ DOCUMENTS = [
      "source": "decks", "owner": "PMM lead", "version": "v3", "updated": d(35), "status": "ingested", "entities": ["acme"],
      "summary": "Four pillars with approved wording and proof. Pillar order predates the CFO persona update.",
      "sections": [{"heading": "Pillars", "items": [m["pillar"] + ": " + m["value"] for m in MESSAGES]}]},
+    {"id": "pitch-deck", "kind": "pitch", "title": "Acme sales pitch deck", "file": "acme-pitch-deck-v5.pptx",
+     "source": "decks", "owner": "PMM lead", "version": "v5", "updated": d(12), "status": "ingested", "entities": ["acme"],
+     "summary": "The 14-slide first-call deck reps use. Hivemind reads the story arc, the claims on each slide and the proof behind them.",
+     "sections": [
+         {"heading": "Story arc", "items": ["Slide 2, the problem: AP is still manual and close runs late", "Slide 3, the promise: close 4 days faster", "Slide 5, why now: per-invoice pricing and ERP bundling squeeze finance teams", "Slide 7, how it works: capture, match, approve, pay", "Slide 10, proof: 21-day go-live, 98.6% capture accuracy", "Slide 12, pricing: one predictable fee by invoice tier", "Slide 14, next steps: 30-day pilot"]},
+         {"heading": "Proof points used", "items": ["4 days back at month end, median across 38 customers", "21-day median go-live, last 50 deployments", "98.6% field accuracy on 12,000 invoices", "Halverson Clinics: audit finding closed in one quarter"]},
+         {"heading": "Competitive slides", "items": ["Slide 11 vs Paystream: \"Your bill shouldn't grow faster than your business\"", "No NorthPeak AP module slide yet"]},
+     ],
+     "flags": ["Opens on close speed (slide 3). The CFO persona v3 says lead with predictable cost; pricing doesn't appear until slide 12.",
+               "No answer to NorthPeak's bundled AP module, which cost 3 enterprise deals in November."]},
     {"id": "pricing-sheet", "kind": "pricing", "title": "Pricing and packaging sheet", "file": "acme-pricing-2026.xlsx",
      "source": "docs", "owner": "Pricing PMM", "version": "2026.2", "updated": d(60), "status": "ingested", "entities": ["acme"],
      "summary": "Plans, invoice tiers, list prices and discount guardrails.",
@@ -378,6 +388,7 @@ DOCUMENTS = [
 ]
 # Claims each document anchors: persona docs by persona, the rest by the claim types they define.
 DOC_TYPES = {"company": {"feature", "positioning", "message", "win_reason"}, "messaging": {"message", "search"},
+             "pitch": {"message", "win_reason", "loss_reason", "positioning"},
              "pricing": {"pricing", "packaging", "objection"}, "product": {"feature"}}
 for doc in DOCUMENTS:
     if doc["kind"] == "persona":
